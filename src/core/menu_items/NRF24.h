@@ -1,0 +1,17 @@
+#ifndef __NRF24_MENU_H__
+#define __NRF24_MENU_H__
+
+#include <MenuItemInterface.h>
+
+class NRF24Menu : public MenuItemInterface {
+public:
+    NRF24Menu() : MenuItemInterface("2.4G Njuskalo") {}
+
+    void optionsMenu(void);
+    void configMenu(void);
+    void drawIcon(float scale);
+    bool hasTheme() { return bruceConfig.theme.nrf; }
+    const String& themePath() override { return bruceConfig.theme.paths.nrf; }
+};
+
+#endif
